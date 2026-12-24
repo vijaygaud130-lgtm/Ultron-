@@ -7,8 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Zip kholo
-        run: unzip -o app.zip
+        with:
+          fetch-depth: 0
+      - name: Sabse naya zip kholo
+        run: |
+          Z=$(git log --name-only --pretty=format: --diff-filter=AM -- '*.zip' | grep -v '^$' | head -1)
+          echo "Zip: $Z"
+          unzip -o "$Z"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
